@@ -12,25 +12,32 @@ export default function Protocol() {
 
   useEffect(() => {
     const cards = [card1Ref.current, card2Ref.current, card3Ref.current];
-    
-    const ctx = gsap.context(() => {
-      // Efeito de Empilhamento e Redução de Escala dos Cards anteriores via GSAP ScrollTrigger
-      cards.forEach((card, index) => {
-        if (index === cards.length - 1) return; // O último card não precisa encolher
 
-        const nextCard = cards[index + 1];
-        
-        gsap.to(card, {
-          scale: 0.88,
-          opacity: 0.45,
-          filter: 'blur(12px)',
-          scrollTrigger: {
-            trigger: nextCard,
-            start: 'top 85%',
-            end: 'top 15%',
-            scrub: true,
-            invalidateOnRefresh: true,
-          }
+    const ctx = gsap.context(() => {
+      // Efeito de Empilhamento aplicado SOMENTE no desktop (md+).
+      // gsap.matchMedia garante que, ao redimensionar para mobile, os estilos
+      // inline (escala/opacidade/blur) sejam revertidos automaticamente — evitando
+      // que os cards das Fases 1 e 2 "desapareçam" ao alternar desktop ↔ mobile.
+      const mm = gsap.matchMedia();
+
+      mm.add('(min-width: 768px)', () => {
+        cards.forEach((card, index) => {
+          if (index === cards.length - 1) return; // O último card não precisa encolher
+
+          const nextCard = cards[index + 1];
+
+          gsap.to(card, {
+            scale: 0.88,
+            opacity: 0.45,
+            filter: 'blur(12px)',
+            scrollTrigger: {
+              trigger: nextCard,
+              start: 'top 85%',
+              end: 'top 15%',
+              scrub: true,
+              invalidateOnRefresh: true,
+            }
+          });
         });
       });
     }, containerRef);

@@ -74,9 +74,9 @@ export default function Navbar() {
 
       {/* MENU MOBILE EXPANSÍVEL */}
       <div 
-        className={`md:hidden fixed inset-x-4 top-24 rounded-3xl glassmorphism p-6 transition-all duration-500 transform origin-top pointer-events-auto ${
+        className={`md:hidden fixed inset-x-4 top-24 rounded-3xl glassmorphism p-6 transition-all duration-500 transform origin-top ${
           mobileMenuOpen 
-            ? 'opacity-100 scale-100 translate-y-0' 
+            ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto' 
             : 'opacity-0 scale-95 -translate-y-4 pointer-events-none'
         }`}
       >
